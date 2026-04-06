@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💖 Para ti Marina</title>
+
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+<style>
+/* 📱 CONFIGURACIÓN BASE RESPONSIVA */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    /* Eliminamos el fondo del body para usar fondos por escena */
+    background-color: #000; /* Fondo negro de respaldo */
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.escena {
+    width: 100vw;
+    min-height: 100vh;
+    display: none; /* Se oculta por defecto */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+    
+    /* Propiedades comunes para los fondos de imagen */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Mantenemos el fondo fijo para que el panel flote sobre él */
+    background-attachment: fixed;
+}
+
+/* 🖼️ IMAGEN DE FONDO PANTALLA 1 (CUMPLEAÑOS) */
+#escena1 {
+    /* Debes tener un archivo llamado fondo_pantalla1.jpg */
+    background-image: url('foto1.jpg');
+}
+
+/* 🖼️ IMAGEN DE FONDO PANTALLA 2 (CONQUISTA) */
+#escena2 {
+    /* Debes tener un archivo llamado fondo_pantalla2.jpg */
+    background-image: url('foto2.jpeg');
+}
+
+.activa { display: flex; } /* Clase que muestra la escena */
+
+/* 📦 PANEL CENTRAL (Ligeramente más oscuro para contrastar con imágenes) */
+.panel {
+    background: rgba(0, 0, 0, 0.75); 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 30px 18px;
+    border-radius: 30px;
+    color: white;
+    text-align: center;
+    width: 90%;
+    max-width: 520px;
+    z-index: 10;
+    box-shadow: 0 10px 45px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-sizing: border-box;
+    position: relative; /* Para asegurar el z-index */
+}
+
+/* 👑 TÍTULOS GÓTICOS */
+.gotico {
+    font-family: 'UnifrakturCook', cursive;
+    background: linear-gradient(180deg, #fff, #ffb6d5, #ff1493);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    margin: 12px 0;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+}
+
+/* 📜 CARTA */
+.carta {
+    background: rgba(255, 255, 255, 0.96);
+    color: #333;
+    padding: 22px;
+    border-radius: 20px;
+    text-align: left;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    letter-spacing: 0.6px;
+    margin-bottom: 18px;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    min-height: 180px;
+    max-height: 55vh;
+    overflow-y: auto;
+    font-weight: 500;
+}
+
+/* 🖼️ FOTOS EN LAS ESQUINAS (Se mantienen) */
+.foto-esquina {
+    position: absolute;
+    width: clamp(75px, 20vw, 110px);
+    height: clamp(75px, 20vw, 110px);
+    border-radius: 18px;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 5;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.top-left { top: 20px; left: 20px; }
+.top-right { top: 20px; right: 20px; }
+.bottom-left { bottom: 20px; left: 20px; }
+.bottom-right { bottom: 20px; right: 20px; }
+
+/* 🎈 EMOJIS CUMPLEAÑOS */
+.emoji-cumple {
+    position: fixed;
+    font-size: 28px;
+    z-index: 1;
+    pointer-events: none;
+    animation: subir 7s linear infinite;
+}
+
+@keyframes subir {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+
+/* 💖 BOTÓN CORAZÓN FLOTANTE */
+.corazon-btn {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    font-size: clamp(55px, 15vw, 85px);
+    cursor: pointer;
+    z-index: 100;
+    filter: drop-shadow(0 0 15px #ff1493);
+    animation: latido 1.2s infinite;
+}
+
+@keyframes latido {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.18); }
+}
+
+/* 💖 BOTÓN DE ACCIÓN */
+.boton-accion {
+    background: linear-gradient(135deg, #ff4d88, #ff77aa);
+    padding: 15px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    display: inline-block;
+    border: none;
+    transition: transform 0.2s;
+    margin-top: 10px;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(255,77,136,0.4);
+}
+
+.boton-accion:active { transform: scale(0.95); }
+
+/* 💙 FIRMA GÓTICA MASCULINA */
+.firma-masc {
+    font-family: 'UnifrakturCook', cursive;
+    background: linear-gradient(90deg, #0f2027, #2c5364, #00c6ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.6rem;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="audio" preload="auto" loop>
+    <source src="audio.mp4" type="audio/mp4">
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div id="escena1" class="escena activa">
+    
+    <img src="foto3.jpeg" class="foto-esquina top-left">
+    <img src="foto4.jpeg" class="foto-esquina top-right">
+    <img src="foto5.jpeg" class="foto-esquina bottom-left">
+    <img src="foto4.jpg" class="foto-esquina bottom-right">
+
+    <div id="contenedor-emojis"></div>
+
+    <div class="panel">
+        <h1 class="gotico">🎂 Feliz Cumpleaños Marina 💖</h1>
+        <div id="texto" class="carta"></div>
+        <button class="boton-accion" onclick="iniciar()">HAZ CLIC</button>
+        <div class="firma-masc">Atte. CRM</div>
+    </div>
+
+    <div class="corazon-btn" onclick="irPantalla2()">💖</div>
+</div>
+
+<div id="escena2" class="escena">
+    <div class="panel">
+        <h2 class="gotico">💞 Para ti</h2>
+        <div id="textoConquista" class="carta"></div>
+        <p class="gotico" style="font-size: 1.6rem; background: linear-gradient(90deg, #ff80ab, #ff1493, #f06292); -webkit-background-clip: text;">
+            ¿Te gustaría que sigamos descubriéndonos? 💖
+        </p>
+        <button class="boton-accion" onclick="abrirForm()">📩 Responder</button>
+        <div id="opciones" style="display:none; margin-top: 18px;">
+            <button class="boton-accion" onclick="respuesta('SI')" style="background:#4caf50">💘 Sí, me gustaría</button>
+            <button class="boton-accion" onclick="respuesta('NO')" style="background:#f44336">💔 Prefiero que no</button>
+            <p id="resp" style="margin-top:10px; font-weight:bold; color:#ffb6d5"></p>
+        </div>
+        <div class="firma-masc">ATTE. CRM</div>
+    </div>
+</div>
+
+<script>
+// Generar emojis flotantes
+function crearEmojis() {
+    const contenedor = document.getElementById('contenedor-emojis');
+    const emojis = ['🎂', '🎈', '🎉', '🎁', '✨', '🥳', '🧁', '🍰'];
+    for (let i = 0; i < 18; i++) {
+        let span = document.createElement('span');
+        span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        span.className = 'emoji-cumple';
+        span.style.left = Math.random() * 95 + "vw";
+        span.style.animationDelay = Math.random() * 6 + "s";
+        contenedor.appendChild(span);
+    }
+}
+crearEmojis();
+
+function iniciar(){
+    var sonido = document.getElementById("audio");
+    sonido.play().catch(function(error) {
+        console.log("Error de audio: " + error);
+    });
+
+    let textoCumple = 
+        "Hoy es tu día, Marina... y no podía dejarlo pasar sin decirte algo sincero.\n\n" +
+        "Te conozco hace poco, pero ha sido suficiente para darme cuenta de que eres una persona de esas que no se cruzan todos los días. Tienes una luz especial, una forma de ver la vida que me intriga y me encanta a la vez. Cada conversación que tenemos me deja con ganas de saber más, y hoy, en tu cumpleaños, solo quiero celebrar tu existencia.\n\n" +
+        "Eres mucho más de lo que imaginas. Eres una mujer fuerte, sensible y con una sonrisa que desarma. No cambies nunca esa esencia tan humana que tienes, porque es lo que te hace única.\n\n" +
+        "Ojalá este nuevo año de vida te traiga toda la paz, las risas y las oportunidades que te mereces. Te deseo felicidad infinita hoy y siempre. Disfruta mucho, Marina, te lo mereces 💖";
+
+    let i = 0;
+    let el = document.getElementById("texto");
+    el.innerText = "";
+
+    function escribir() {
+        if (i < textoCumple.length) {
+            el.innerText += textoCumple[i];
+            i++;
+            setTimeout(escribir, 45); 
+        }
+    }
+    escribir();
+}
+
+function escribirCartaConquista() {
+    let textoConquista = 
+        "Quiero ser honesto contigo, Marina...\n\n" +
+        "En este poco tiempo que llevamos conociéndonos, has logrado despertar en mí algo que hace mucho no sentía. Me encanta cómo piensas, cómo ríes y cómo me haces sentir cuando estamos cerca. Eres una persona auténtica y eso es increíblemente atractivo.\n\n" +
+        "No somos nada aún, lo sé, y respeto mucho nuestro ritmo. Pero tengo la intención, desde lo más humano y sincero de mi corazón, de esforzarme por ganar tu confianza y, si me lo permites con tiempo, conquistar ese corazón tan lindo que tienes.\n\n" +
+        "Me gustaría seguir compartiendo momentos, historias y silencios contigo. ¿Qué dices, Marina? 💘";
+
+    let i = 0;
+    let el = document.getElementById("textoConquista");
+    el.innerText = "";
+
+    function escribir2() {
+        if (i < textoConquista.length) {
+            el.innerText += textoConquista[i];
+            i++;
+            setTimeout(escribir2, 50);
+        }
+    }
+    escribir2();
+}
+
+function irPantalla2(){
+    // Detiene la música al cambiar de pantalla
+    document.getElementById("audio").pause();
+    
+    document.getElementById("escena1").style.display = "none";
+    document.getElementById("escena2").style.display = "flex";
+    window.scrollTo(0,0);
+    setTimeout(escribirCartaConquista, 100);
+}
+
+function abrirForm(){
+    window.open("https://docs.google.com/forms/d/e/1FAIpQLSdDnfhnjnXjtP04uVtkbV2ywVGKWvQZVU2LI2T44Zbx-0zXFw/viewform?usp=publish-editor", "_blank");
+    document.getElementById("opciones").style.display = "block";
+}
+
+function respuesta(v){
+    let resp = document.getElementById("resp");
+    if(v === "SI") {
+        resp.innerText = "💖 No te imaginas lo feliz que me haces sentir... Gracias por darme esta oportunidad.";
+    } else {
+        resp.innerText = "💔 Entiendo... Respeto mucho tu decisión y te agradezco sinceramente tu honestidad.";
+    }
+}
+</script>
+
+</body>
+</html>
